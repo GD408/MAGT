@@ -1,0 +1,42 @@
+\contentsline {section}{\numberline {1}Architecture Overview}{3}{section.1}%
+\contentsline {section}{\numberline {2}\texttt {costs.py} --- Action Cost Functions}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Module Purpose and Industrial Calibration}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Line-by-Line Explanation}{3}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Module docstring and imports (lines 1--18)}{3}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}ActionCosts dataclass (lines 20--82)}{4}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}compute\_action\_cost function (lines 84--222)}{6}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}cost\_summary\_table function (lines 224--238)}{9}{subsubsection.2.2.4}%
+\contentsline {section}{\numberline {3}\texttt {agents.py} --- Agent Definitions}{10}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Module Purpose}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Line-by-Line Explanation}{10}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Imports (lines 1--16)}{10}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}NodeState dataclass (lines 22--34)}{11}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}BeliefState dataclass (lines 37--48)}{12}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}SCAgent base class (lines 51--432)}{12}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Visibility computation (lines 97--110)}{13}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}Belief update (lines 113--130)}{13}{subsubsection.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.2.7}Action methods (lines 133--366)}{14}{subsubsection.3.2.7}%
+\contentsline {subsubsection}{\numberline {3.2.8}Step and policy (lines 368--432)}{14}{subsubsection.3.2.8}%
+\contentsline {subsubsection}{\numberline {3.2.9}Tier subclasses (lines 434--473)}{15}{subsubsection.3.2.9}%
+\contentsline {section}{\numberline {4}\texttt {model.py} --- Supply Chain Simulation Model}{15}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Module Purpose}{15}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Line-by-Line Explanation}{16}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Imports and module docstring (lines 1--22)}{16}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}ResilienceTracker class (lines 25--148)}{16}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}SupplyChainModel class (lines 151--620)}{17}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}\_build\_network (lines 255--310)}{18}{subsubsection.4.2.4}%
+\contentsline {subsubsection}{\numberline {4.2.5}\_initialize\_beliefs (lines 312--358)}{19}{subsubsection.4.2.5}%
+\contentsline {subsubsection}{\numberline {4.2.6}Network helper methods (lines 360--450)}{19}{subsubsection.4.2.6}%
+\contentsline {subsubsection}{\numberline {4.2.7}compute\_Q and collective\_visibility\_t3 (lines 452--478)}{19}{subsubsection.4.2.7}%
+\contentsline {subsubsection}{\numberline {4.2.8}step and run (lines 515--620)}{20}{subsubsection.4.2.8}%
+\contentsline {section}{\numberline {5}\texttt {visualize.py} --- Visualization Suite}{20}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Module Purpose}{20}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Colour Palettes and Theme (lines 44--73)}{20}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}supply\_chain\_network (lines 75--157)}{21}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}resilience\_curve (lines 166--238)}{21}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}visibility\_heatmap (lines 241--284)}{22}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}cost\_breakdown (lines 287--352)}{22}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}action\_distribution (lines 355--408)}{22}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}full\_dashboard (lines 411--527)}{23}{subsection.5.8}%
+\contentsline {section}{\numberline {6}Bug Summary Table}{24}{section.6}%
+\contentsline {section}{\numberline {7}Key Mathematical Summary}{25}{section.7}%

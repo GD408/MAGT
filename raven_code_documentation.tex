@@ -1,0 +1,1554 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------------------------
+% Packages
+% -----------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% -----------------------------------------------------------------------
+% Colour scheme
+% -----------------------------------------------------------------------
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{keywordcolor}{RGB}{0,102,204}
+\definecolor{commentcolor}{RGB}{100,140,100}
+\definecolor{stringcolor}{RGB}{163,21,21}
+\definecolor{builtincolor}{RGB}{150,0,150}
+\definecolor{rulecolor}{RGB}{200,200,200}
+\definecolor{bugcolor}{RGB}{200,30,30}
+\definecolor{fixcolor}{RGB}{30,150,60}
+\definecolor{mathcolor}{RGB}{20,80,160}
+\definecolor{headerblue}{RGB}{32,74,135}
+\definecolor{sectiongray}{RGB}{60,60,60}
+
+% -----------------------------------------------------------------------
+% Code listing style
+% -----------------------------------------------------------------------
+\lstdefinestyle{pycode}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{keywordcolor}\bfseries,
+  commentstyle=\color{commentcolor}\itshape,
+  stringstyle=\color{stringcolor},
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=single,
+  framerule=0.6pt,
+  rulecolor=\color{rulecolor},
+  xleftmargin=1.5em,
+  xrightmargin=0.5em,
+  aboveskip=4pt,
+  belowskip=4pt,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=6pt,
+  tabsize=4,
+  keepspaces=true,
+}
+\lstset{style=pycode}
+
+% -----------------------------------------------------------------------
+% Custom tcolorbox environments
+% -----------------------------------------------------------------------
+\newtcolorbox{bugbox}{
+  colback=red!5!white, colframe=bugcolor,
+  fonttitle=\bfseries, title={Bug Found \& Fixed},
+  breakable, enhanced
+}
+\newtcolorbox{mathbox}{
+  colback=blue!4!white, colframe=mathcolor,
+  fonttitle=\bfseries, title={Mathematical Formulation},
+  breakable, enhanced
+}
+\newtcolorbox{designbox}{
+  colback=green!4!white, colframe=fixcolor,
+  fonttitle=\bfseries, title={Design Note},
+  breakable, enhanced
+}
+
+% -----------------------------------------------------------------------
+% Header / footer
+% -----------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{headerblue}\textbf{RAVEN Framework --- Source Code Documentation}}
+\fancyhead[R]{\small\color{gray}\thepage}
+\fancyfoot[C]{\small\color{gray}Supply Chain Visibility Simulation --- PhD Research Reference}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% -----------------------------------------------------------------------
+% Heading formatting
+% -----------------------------------------------------------------------
+\titleformat{\section}{\Large\bfseries\color{headerblue}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{sectiongray}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{sectiongray}}{}{0em}{}
+
+\hypersetup{
+  colorlinks=true, linkcolor=headerblue,
+  urlcolor=headerblue, citecolor=headerblue,
+  pdftitle={RAVEN Framework Code Documentation},
+  pdfauthor={PhD Research}
+}
+
+% -----------------------------------------------------------------------
+% Document
+% -----------------------------------------------------------------------
+\begin{document}
+
+% ===== TITLE PAGE =====
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\Huge\bfseries\color{headerblue} RAVEN Framework}\\[0.5em]
+  {\Large\color{sectiongray} Supply Chain Visibility Simulation}\\[0.3em]
+  {\large\color{sectiongray} Complete Source Code Documentation}\\[3cm]
+
+  \begin{tcolorbox}[colback=headerblue!8, colframe=headerblue, width=0.85\textwidth]
+    \centering
+    \textbf{Files Documented}\\[0.5em]
+    \begin{tabular}{ll}
+      \texttt{costs.py}     & Action cost functions (238 lines)\\
+      \texttt{agents.py}    & Agent definitions and Dec-POMDP logic (473 lines)\\
+      \texttt{model.py}     & Mesa simulation model (620 lines)\\
+      \texttt{visualize.py} & Visualization suite (621 lines)\\
+    \end{tabular}
+    \\[0.5em]
+    \textbf{Total: 1,952 lines across 4 modules}
+  \end{tcolorbox}
+
+  \vspace{1.5cm}
+  {\large\bfseries Bugs Identified and Fixed}\\[0.5em]
+  \begin{tcolorbox}[colback=red!5, colframe=bugcolor, width=0.85\textwidth]
+    \small
+    \begin{enumerate}[leftmargin=1.5em]
+      \item \texttt{agents.py} --- Mesa~3 removed \texttt{unique\_id} from \texttt{Agent.\_\_init\_\_}
+      \item \texttt{agents.py} --- \texttt{schedule.steps} removed in Mesa~3
+      \item \texttt{agents.py} --- Double-cost bug in \texttt{action\_conceal} detection branch
+      \item \texttt{model.py}  --- \texttt{mesa.time.RandomActivation} removed in Mesa~3
+      \item \texttt{model.py}  --- \texttt{schedule.add/step/steps} removed in Mesa~3
+      \item \texttt{model.py}  --- \texttt{np.trapz} removed in NumPy~2.0
+      \item \texttt{model.py}  --- \texttt{n\_detected} computed but never stored in \texttt{step\_data}
+    \end{enumerate}
+  \end{tcolorbox}
+
+  \vfill
+  {\small\color{gray} Generated for PhD Research --- Supply Chain Management\\
+  RAVEN: Resilience-Aware Visibility and Estimation Network}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Architecture Overview}
+% =====================================================================
+
+RAVEN is a Mesa-based multi-agent simulation framework modelling supply chain
+visibility (SCV) as a Decentralised Partially Observable Markov Decision Process
+(Dec-POMDP). The four source files form a clean layered architecture:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{File} & \textbf{Layer} & \textbf{Responsibility}\\
+\midrule
+\texttt{costs.py}     & Cost engine   & USD cost functions for all 8 actions\\
+\texttt{agents.py}    & Agent layer   & Per-agent state, beliefs, action methods\\
+\texttt{model.py}     & Model layer   & SCDN graph, scheduler, resilience tracker\\
+\texttt{visualize.py} & View layer    & Plotly / Seaborn plot suite\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The supply chain graph $G = (V, E, W)$ is a directed acyclic network:
+OEM $\leftarrow$ Tier-1 $\leftarrow$ Tier-2 $\leftarrow$ Tier-3 (supply direction).
+Agents hold private \texttt{NodeState} and probabilistic \texttt{BeliefState} objects
+over neighbouring nodes.  Collective Tier-3 visibility $\Psi^3(t)$ is the primary
+outcome variable, causally linked to network resilience $R$ via the three-phase model.
+
+% =====================================================================
+\section{\texttt{costs.py} --- Action Cost Functions}
+% =====================================================================
+
+\subsection{Module Purpose and Industrial Calibration}
+
+\texttt{costs.py} provides industrially-calibrated USD cost functions for all eight
+actions in the RAVEN visibility action space.  Cost components map to real budget lines:
+staff time (analyst, procurement, legal), vendor data subscriptions (LSEG/Bloomberg),
+relationship capital (trust erosion, NDA exposure), and risk exposure (regulatory,
+reputational).
+
+All parameters are calibrated to semiconductor industry benchmarks and differentiated
+across four tiers: Tier-0 (OEM), Tier-1, Tier-2, Tier-3.
+
+\subsection{Line-by-Line Explanation}
+
+\subsubsection{Module docstring and imports (lines 1--18)}
+
+\begin{lstlisting}
+"""
+costs.py
+--------
+Industrially-calibrated cost functions for RAVEN visibility action space.
+...
+"""
+
+from dataclasses import dataclass
+import numpy as np
+\end{lstlisting}
+
+\textbf{Lines 1--14:} The module docstring documents the file's purpose, lists all
+eight actions in the action space, and maps cost components to real budget categories.
+This is essential academic documentation: the industrial calibration claim must be
+traceable.
+
+\textbf{Line 16:} \texttt{from dataclasses import dataclass} --- imports the
+\texttt{@dataclass} decorator which generates \texttt{\_\_init\_\_},
+\texttt{\_\_repr\_\_}, and \texttt{\_\_eq\_\_} boilerplate automatically.  Used here
+to create a clean parameter namespace.
+
+\textbf{Line 17:} \texttt{import numpy as np} --- NumPy is needed for
+\texttt{np.exp} in the conceal detection probability computation.
+
+\subsubsection{ActionCosts dataclass (lines 20--82)}
+
+\begin{lstlisting}
+@dataclass
+class ActionCosts:
+    """
+    Base cost parameters per action per tier.
+    Tier 0 = OEM, 1 = Tier-1, 2 = Tier-2, 3 = Tier-3
+    """
+\end{lstlisting}
+
+\textbf{Lines 20--26:} Declares \texttt{ActionCosts} as a dataclass holding all
+calibrated cost constants.  Using a dataclass rather than module-level constants groups
+related parameters into a reusable, inspectable object.
+
+\begin{lstlisting}
+    # Elicit: formal supplier disclosure request
+    ELICIT_BASE = {0: 8_000, 1: 5_000, 2: 3_500, 3: 1_500}
+    ELICIT_LEGAL = {0: 12_000, 1: 8_000, 2: 4_000, 3: 2_000}
+    ELICIT_DELAY_PER_DAY = {0: 800, 1: 600, 2: 450, 3: 300}
+\end{lstlisting}
+
+\textbf{Lines 27--30:} \textbf{Elicit costs.}
+\begin{itemize}[noitemsep]
+  \item \texttt{ELICIT\_BASE}: base staff/procurement cost of issuing a formal
+    supplier disclosure request.  OEMs pay more (\$8,000) because they involve
+    procurement and legal review at scale.
+  \item \texttt{ELICIT\_LEGAL}: additional legal cost.  Higher for OEMs due to
+    regulatory exposure (SOX, SEC supply-chain disclosure requirements).
+  \item \texttt{ELICIT\_DELAY\_PER\_DAY}: opportunity cost per day of delay while
+    waiting for the supplier to respond.  Calibrated to daily production hold cost.
+\end{itemize}
+
+\begin{lstlisting}
+    # Forecast: internal analytics exercise
+    FORECAST_ANALYST = {0: 4_000, 1: 2_500, 2: 1_500, 3: 600}
+    FORECAST_DATA_QUERY = {0: 1_500, 1: 800, 2: 200, 3: 50}
+    FORECAST_ERROR_RISK_PER_ORDER_PCT = 0.03  # 3% of order value if wrong
+\end{lstlisting}
+
+\textbf{Lines 32--36:} \textbf{Forecast costs.}
+\begin{itemize}[noitemsep]
+  \item \texttt{FORECAST\_ANALYST}: analyst-hours cost to run an internal
+    forecasting exercise.  Scales with tier seniority.
+  \item \texttt{FORECAST\_DATA\_QUERY}: cost of querying external data feeds
+    (LSEG, Bloomberg) for the exercise.
+  \item \texttt{FORECAST\_ERROR\_RISK\_PER\_ORDER\_PCT}: unused directly in the
+    cost function; retained as a documented parameter for future extension where
+    incorrect forecasts trigger penalty costs (3\% of order value).
+\end{itemize}
+
+\begin{lstlisting}
+    # Observe: passive external signal monitoring
+    OBSERVE_LSEG_ANNUAL = 55_000  # enterprise licence, amortised
+    OBSERVE_BLOOMBERG_ANNUAL = 24_000  # per seat
+    OBSERVE_ANALYST_PER_HOUR = {0: 60, 1: 45, 2: 35, 3: 20}
+    OBSERVE_HOURS_PER_NODE = 0.5  # analyst time per node per day
+\end{lstlisting}
+
+\textbf{Lines 37--42:} \textbf{Observe costs.}  The key insight here is asymmetry:
+OEM/Tier-1 agents already hold enterprise data licences (sunk cost), so their per-node
+cost is essentially amortised licence fee plus half an analyst-hour.  Tier-2/3 agents
+have no licence and must use manual trade-press monitoring, making Observe comparably
+expensive at those tiers.
+
+\begin{lstlisting}
+    # Disclose: voluntary information sharing
+    DISCLOSE_LEGAL_REVIEW = {0: 20_000, 1: 12_000, 2: 8_000, 3: 3_000}
+    DISCLOSE_STRATEGIC_LOSS_PCT = 0.05  # 5% of contract value lost asymmetry
+    DISCLOSE_NDA_BREACH_RISK = {0: 50_000, 1: 35_000, 2: 20_000, 3: 8_000}
+\end{lstlisting}
+
+\textbf{Lines 44--48:} \textbf{Disclose costs.}  Three components model the
+multi-dimensional cost of voluntary information sharing: legal review to ensure NDA
+compliance, strategic information asymmetry loss (5\% of contract value), and expected
+cost of an NDA breach if disclosure overreaches.
+
+\begin{lstlisting}
+    # Conceal: strategic deception
+    CONCEAL_MAINTENANCE_PER_STEP = {0: 2_000, 1: 1_500, 2: 1_000, 3: 500}
+    CONCEAL_DETECTION_PENALTY = {
+        0: 5_000_000,   # OEM: SEC/regulatory exposure
+        1: 1_000_000,   # T1: contract termination
+        2: 300_000,     # T2: qualification removal
+        3: 80_000,      # T3: approved vendor delisting
+    }
+    CONCEAL_PR_LEGAL = {0: 300_000, 1: 80_000, 2: 30_000, 3: 10_000}
+\end{lstlisting}
+
+\textbf{Lines 50--60:} \textbf{Conceal costs.}  The detection penalty is the most
+important parameter in the concealment cost model.  OEMs face \$5M in SEC/regulatory
+exposure reflecting recent supply-chain transparency legislation; this creates a
+strong deterrent at that tier.  The maintenance cost represents the ongoing effort
+required to sustain a false signal without contradiction.
+
+\begin{lstlisting}
+    # Defer: zero direct cost, non-zero opportunity cost
+    DEFER_MISSED_DISRUPTION_BASE = {0: 2_000_000, 1: 500_000, 2: 100_000, 3: 20_000}
+\end{lstlisting}
+
+\textbf{Lines 62--63:} \textbf{Defer costs.}  Defer has zero direct cost but a
+large expected opportunity cost when a disruption goes undetected as a result.
+The OEM's \$2M base reflects production line halts; Tier-3's \$20K reflects
+local sourcing substitution.
+
+\begin{lstlisting}
+    # Alternate Sourcing: identify and validate backup supplier
+    ALT_SOURCE_SEARCH = {0: 50_000, 1: 20_000, 2: 10_000, 3: 5_000}
+    ALT_SOURCE_QUALIFICATION = {0: 500_000, 1: 100_000, 2: 30_000, 3: 8_000}
+    ALT_SOURCE_LEGAL = {0: 30_000, 1: 15_000, 2: 7_000, 3: 3_000}
+\end{lstlisting}
+
+\textbf{Lines 65--69:} \textbf{AlternateSource costs.}  Qualification dominates
+this cost structure.  For an OEM, qualifying a new semiconductor supplier (\$500K)
+involves extensive process audits, AS9100/IATF compliance checks, and sample runs.
+
+\begin{lstlisting}
+    # Alternate Offering: signal substitute product downstream
+    ALT_OFFERING_ENGINEERING = {0: 0, 1: 50_000, 2: 20_000, 3: 8_000}
+    ALT_OFFERING_CANNIB_PCT = 0.10   # 10% revenue cannibalization risk
+    ALT_OFFERING_MARGIN_SACRIFICE = 0.10   # margin concession to customer
+\end{lstlisting}
+
+\textbf{Lines 71--74:} \textbf{AlternateOffering costs.}  OEMs incur zero
+engineering cost (they do not redesign for the customer).  Tiers 1--3 may need to
+adapt their product offering.  Revenue cannibalization (10\%) and margin concession
+(10\%) model the downstream commercial risk of advertising substitute products.
+
+\subsubsection{compute\_action\_cost function (lines 84--222)}
+
+\begin{lstlisting}
+def compute_action_cost(action: str, tier: int, **kwargs) -> float:
+    """
+    Compute the full cost of an action for a given tier agent.
+    Returns total cost in USD (float).
+    """
+    c = ActionCosts()
+\end{lstlisting}
+
+\textbf{Lines 84--90:} The main cost dispatch function.  Takes an action name,
+tier index, and keyword arguments specific to each action.  Instantiates
+\texttt{ActionCosts()} to access the calibrated constants.  Using \texttt{**kwargs}
+allows a unified function signature across all eight heterogeneous cost models.
+
+\begin{lstlisting}
+    if action == "Elicit":
+        rel_strength = kwargs.get("rel_strength", 0.5)
+        restricted_geo = kwargs.get("restricted_geo", False)
+        expected_delay_days = kwargs.get("expected_delay_days", 10)
+
+        base = c.ELICIT_BASE[tier] * (1 / (1 + rel_strength))
+        legal = c.ELICIT_LEGAL[tier] * (1.5 if restricted_geo else 1.0)
+        delay = c.ELICIT_DELAY_PER_DAY[tier] * expected_delay_days
+        return round(base + legal + delay, 2)
+\end{lstlisting}
+
+\textbf{Lines 92--101:} \textbf{Elicit cost computation.}
+
+\begin{mathbox}
+\[
+C_{\text{elicit}} = C_{\text{base}} \cdot \frac{1}{1 + \rho^{\text{rel}}}
++ C_{\text{legal}} \cdot \mathbb{I}[\text{restricted}] \cdot 1.5
++ C_{\text{delay}} \cdot \mathbb{E}[\tau]
+\]
+\end{mathbox}
+
+The $1/(1 + \rho^{\text{rel}})$ term models how strong supplier relationships
+reduce elicitation cost: a fully trusted supplier ($\rho^{\text{rel}} = 1.0$)
+halves the base cost, while no relationship ($\rho^{\text{rel}} = 0$) keeps it at
+the full base.  The legal multiplier of 1.5 applies for restricted geographies
+(e.g., China, Russia) due to export control and data residency compliance.
+
+\begin{lstlisting}
+    elif action == "Forecast":
+        horizon = kwargs.get("horizon", 3)
+        staleness = kwargs.get("staleness", 0)
+        lseg_coverage = kwargs.get("lseg_coverage", 0.5)
+
+        analyst = c.FORECAST_ANALYST[tier] * (horizon ** 1.2)
+        data = c.FORECAST_DATA_QUERY[tier] * (1 - lseg_coverage)
+        decay_cost = 200 * staleness * (1.3 ** (staleness / 10))
+        return round(analyst + data + decay_cost, 2)
+\end{lstlisting}
+
+\textbf{Lines 103--112:} \textbf{Forecast cost computation.}
+
+\begin{mathbox}
+\[
+C_{\text{forecast}} = C_{\text{analyst}} \cdot h^{1.2}
++ C_{\text{data}} \cdot (1 - \rho^{\text{LSEG}})
++ 200 \cdot \delta \cdot 1.3^{\,\delta/10}
+\]
+where $h$ = forecast horizon (months), $\delta$ = data staleness (steps).
+\end{mathbox}
+
+The super-linear horizon scaling ($h^{1.2}$) reflects that longer horizons require
+exponentially more modelling effort.  The exponential staleness decay cost
+$1.3^{\delta/10}$ models that stale data causes increasingly costly forecast errors.
+
+\begin{lstlisting}
+    elif action == "Observe":
+        lseg_coverage = kwargs.get("lseg_coverage", 0.5)
+        nodes_in_network = kwargs.get("nodes_in_network", 100)
+
+        if tier <= 1:
+            daily_licence = (c.OBSERVE_LSEG_ANNUAL + c.OBSERVE_BLOOMBERG_ANNUAL) / (365 * nodes_in_network)
+            analyst = c.OBSERVE_ANALYST_PER_HOUR[tier] * c.OBSERVE_HOURS_PER_NODE
+            return round(daily_licence + analyst * (1 - lseg_coverage * 0.5), 2)
+        else:
+            manual_cost = c.OBSERVE_ANALYST_PER_HOUR[tier] * c.OBSERVE_HOURS_PER_NODE * 2
+            tool_cost = 500 * (1 - lseg_coverage)
+            return round(manual_cost + tool_cost, 2)
+\end{lstlisting}
+
+\textbf{Lines 114--126:} \textbf{Observe cost computation.}  This is the key
+asymmetric action: OEM/T1 agents benefit from sunk licence costs amortised over
+the full network, while T2/T3 agents must use manual monitoring (doubled analyst
+hours, no licence).  The \texttt{lseg\_coverage} parameter reduces analyst effort
+at higher tiers because external signals substitute for manual observation.
+
+\begin{lstlisting}
+    elif action == "Disclose":
+        contract_value = kwargs.get("contract_value", 1_000_000)
+        strategic_mult = kwargs.get("strategic_mult", 1.0)
+        nda_active = kwargs.get("nda_active", True)
+
+        legal = c.DISCLOSE_LEGAL_REVIEW[tier]
+        strategic_loss = contract_value * c.DISCLOSE_STRATEGIC_LOSS_PCT * strategic_mult
+        nda_risk = c.DISCLOSE_NDA_BREACH_RISK[tier] * 0.15 if nda_active else 0
+        return round(legal + strategic_loss + nda_risk, 2)
+\end{lstlisting}
+
+\textbf{Lines 128--137:} \textbf{Disclose cost computation.}  The NDA risk is
+discounted by 0.15 (i.e., the expected probability an NDA breach is actually
+triggered given the act of disclosure), so it represents expected rather than
+worst-case cost.  The \texttt{strategic\_mult} allows tier-specific scaling of
+the information asymmetry loss.
+
+\begin{lstlisting}
+    elif action == "Conceal":
+        esg_gov = kwargs.get("esg_gov", 0.6)
+        collective_vis = kwargs.get("collective_visibility", 0.3)
+
+        detection_prob = 1 - np.exp(-0.4 * collective_vis * (1 - esg_gov))
+        maintenance = c.CONCEAL_MAINTENANCE_PER_STEP[tier]
+        expected_penalty = detection_prob * c.CONCEAL_DETECTION_PENALTY[tier]
+        legal_exposure = detection_prob * c.CONCEAL_PR_LEGAL[tier] * 0.1
+        return round(maintenance + expected_penalty + legal_exposure, 2)
+\end{lstlisting}
+
+\textbf{Lines 139--149:} \textbf{Conceal cost computation.}
+
+\begin{mathbox}
+\[
+P(\text{detect}) = 1 - e^{-0.4 \cdot \Psi^3(t) \cdot (1 - \rho^{\text{ESG}})}
+\]
+\[
+C_{\text{conceal}} = C_{\text{maint}} + P(\text{detect}) \cdot C_{\text{penalty}}
++ P(\text{detect}) \cdot 0.1 \cdot C_{\text{PR/legal}}
+\]
+\end{mathbox}
+
+The detection probability uses a complementary exponential CDF: as collective
+visibility $\Psi^3(t)$ increases, the concealing agent is more likely to be caught
+because other agents have corroborating information.  A high ESG governance score
+reduces detection probability (well-governed firms are assumed to conceal less
+aggressively and therefore generate more consistent signals).
+
+\begin{lstlisting}
+    elif action == "Conceal_Detection":
+        esg_gov = kwargs.get("esg_gov", 0.6)
+        contract_value = kwargs.get("contract_value", 500_000)
+        penalty = c.CONCEAL_DETECTION_PENALTY[tier]
+        pr_legal = c.CONCEAL_PR_LEGAL[tier]
+        revenue_loss = contract_value * 0.25
+        return round(penalty + pr_legal + revenue_loss, 2)
+\end{lstlisting}
+
+\textbf{Lines 151--157:} \textbf{Conceal\_Detection penalty computation.}  This
+sub-action is only called when detection actually fires (in \texttt{agents.py}).
+It adds the full regulatory/contractual penalty, PR and legal costs, and a 25\%
+revenue loss on the contract, representing the immediate financial consequence of
+being caught concealing information.  Note that the \texttt{esg\_gov} parameter
+is extracted but not currently used in the formula; it is retained for future
+extension (e.g., ESG-conditioned penalty discounts).
+
+\begin{lstlisting}
+    elif action == "Defer":
+        disruption_prob = kwargs.get("disruption_prob", 0.1)
+        bom_weight = kwargs.get("bom_weight", 0.5)
+
+        opp_cost = (disruption_prob * bom_weight *
+                    c.DEFER_MISSED_DISRUPTION_BASE[tier])
+        return round(opp_cost, 2)
+\end{lstlisting}
+
+\textbf{Lines 159--166:} \textbf{Defer opportunity cost.}
+
+\begin{mathbox}
+\[
+C_{\text{defer}} = \lambda_i(t) \cdot w_i^{\text{BOM}} \cdot C_{\text{base}}^{\text{miss}}
+\]
+\end{mathbox}
+
+This models the expected loss from not observing a node that subsequently disrupts.
+The cost is proportional to both the disruption probability $\lambda_i$ and the BOM
+criticality weight $w_i^{\text{BOM}}$, so high-criticality nodes have a large
+opportunity cost when deferred.
+
+\begin{lstlisting}
+    elif action == "AlternateSource":
+        concentration = kwargs.get("concentration", 0.5)
+        restricted_geo = kwargs.get("restricted_geo", False)
+
+        search = c.ALT_SOURCE_SEARCH[tier] * (1 + 2 * concentration)
+        qual = c.ALT_SOURCE_QUALIFICATION[tier]
+        legal = c.ALT_SOURCE_LEGAL[tier] * (1.5 if restricted_geo else 1.0)
+        return round(search + qual + legal, 2)
+\end{lstlisting}
+
+\textbf{Lines 168--175:} \textbf{AlternateSource cost computation.}
+
+\begin{mathbox}
+\[
+C_{\text{alt-src}} = C_{\text{search}} \cdot (1 + 2\sigma_i)
++ C_{\text{qual}} + C_{\text{legal}} \cdot \mathbb{I}[\text{restricted}]
+\]
+\end{mathbox}
+
+The $(1 + 2\sigma_i)$ term models supply concentration: when concentration
+$\sigma_i = 1$ (monopoly), search cost triples because there are essentially no
+known alternatives and deep market prospecting is required.
+
+\begin{lstlisting}
+    elif action == "AlternateOffering":
+        product_revenue = kwargs.get("product_revenue", 500_000)
+        margin = kwargs.get("margin", 0.2)
+
+        engineering = c.ALT_OFFERING_ENGINEERING[tier]
+        cannib = product_revenue * c.ALT_OFFERING_CANNIB_PCT
+        margin_sac = product_revenue * margin * c.ALT_OFFERING_MARGIN_SACRIFICE
+        return round(engineering + cannib + margin_sac, 2)
+\end{lstlisting}
+
+\textbf{Lines 177--185:} \textbf{AlternateOffering cost computation.}  Cannibalization
+and margin sacrifice are both proportional to product revenue.  The engineering cost
+is zero at the OEM level (they do not bear redesign burden) but non-zero at Tiers 1--3
+where product adaptation may be required.
+
+\subsubsection{cost\_summary\_table function (lines 224--238)}
+
+\begin{lstlisting}
+def cost_summary_table() -> dict:
+    """Return a summary of representative costs per action per tier."""
+    summary = {}
+    actions = {
+        "Elicit":           {"rel_strength": 0.4},
+        "Forecast":         {"horizon": 3, "staleness": 5},
+        ...
+    }
+    for action, params in actions.items():
+        summary[action] = {
+            f"Tier-{t}": compute_action_cost(action, t, **params)
+            for t in range(4)
+        }
+    return summary
+\end{lstlisting}
+
+\textbf{Lines 224--238:} A reporting utility that computes and returns a nested
+dictionary of representative costs for all eight actions across all four tiers.
+Used by the visualisation layer and for validation.  The representative parameters
+were chosen to reflect a ``median'' supply chain scenario.
+
+% =====================================================================
+\section{\texttt{agents.py} --- Agent Definitions}
+% =====================================================================
+
+\subsection{Module Purpose}
+
+\texttt{agents.py} defines the Dec-POMDP agent hierarchy for the RAVEN framework.
+Each agent maintains a true \texttt{NodeState} (hidden from peers) and a
+\texttt{BeliefState} dictionary over observed nodes.  The eight action methods
+implement the visibility action space.
+
+\begin{bugbox}
+\textbf{Bug 1 --- Mesa 3 Agent constructor signature changed.}\\
+\textbf{Location:} \texttt{SCAgent.\_\_init\_\_}, line 66.\\
+\textbf{Error:} \texttt{super().\_\_init\_\_(unique\_id, model)} --- Mesa~3 removed
+the \texttt{unique\_id} positional argument from \texttt{mesa.Agent.\_\_init\_\_};
+unique IDs are now auto-assigned.\\
+\textbf{Fix:} Changed to \texttt{super().\_\_init\_\_(model)} and manually set
+\texttt{self.unique\_id = unique\_id} immediately after to preserve backward
+compatibility with the model's \texttt{\_agent\_map} dictionary.
+\end{bugbox}
+
+\begin{bugbox}
+\textbf{Bug 2 --- \texttt{schedule.steps} removed in Mesa 3.}\\
+\textbf{Location:} Multiple action methods (lines 183, 200, 213, 238, 267, 295, 384, 390).\\
+\textbf{Error:} \texttt{self.model.schedule.steps} --- the \texttt{schedule}
+attribute and its \texttt{steps} counter were removed in Mesa~3.\\
+\textbf{Fix:} Replaced all occurrences with \texttt{self.model.\_steps}, a manual
+step counter introduced in the fixed \texttt{model.py}.
+\end{bugbox}
+
+\begin{bugbox}
+\textbf{Bug 3 --- Double-cost accounting in \texttt{action\_conceal}.}\\
+\textbf{Location:} Lines 302--306.\\
+\textbf{Error:} When detection fires, the code does \texttt{cost += detection\_penalty}
+and then \texttt{self.total\_cost\_incurred += cost}.  Because \texttt{cost} now
+includes both the original concealment cost \emph{and} the detection penalty,
+\texttt{total\_cost\_incurred} is double-counting the base concealment cost.\\
+\textbf{Fix:} Introduced a separate \texttt{detection\_penalty} variable.  The base
+\texttt{cost} (already added before detection check) is kept unchanged; only the
+\texttt{detection\_penalty} is added to both \texttt{cost} (for the return value)
+and \texttt{total\_cost\_incurred}.
+\end{bugbox}
+
+\subsection{Line-by-Line Explanation}
+
+\subsubsection{Imports (lines 1--16)}
+
+\begin{lstlisting}
+import mesa
+import numpy as np
+import random
+from dataclasses import dataclass, field
+from typing import Optional
+from costs import ActionCosts, compute_action_cost
+\end{lstlisting}
+
+\textbf{Line 11:} \texttt{import mesa} --- the Mesa~3 multi-agent simulation library.
+In Mesa~3, agents register themselves automatically when \texttt{super().\_\_init\_\_(model)}
+is called; there is no separate scheduler.
+
+\textbf{Line 12:} \texttt{import numpy as np} --- used for \texttt{np.log2},
+\texttt{np.clip}, \texttt{np.mean}, and \texttt{np.exp} in belief update and
+visibility computations.
+
+\textbf{Line 13:} \texttt{import random} --- standard library random module for
+sampling actions, generating noise, and selecting targets.
+
+\textbf{Line 14:} \texttt{from dataclasses import dataclass, field} --- provides
+the \texttt{@dataclass} decorator; \texttt{field} is imported for future use with
+mutable default fields.
+
+\textbf{Line 15:} \texttt{from typing import Optional} --- used to type-hint
+nullable step-counter and target fields.
+
+\textbf{Line 16:} \texttt{from costs import ActionCosts, compute\_action\_cost}
+--- imports the cost engine so each action method can compute its USD cost inline.
+
+\subsubsection{NodeState dataclass (lines 22--34)}
+
+\begin{lstlisting}
+@dataclass
+class NodeState:
+    """True operational state of a supply chain node."""
+    capacity: float = 1.0
+    disrupted: bool = False
+    disruption_severity: float = 0.0
+    financial_distress: float = 0.0
+    esg_score: float = 0.8
+    geo_risk: float = 0.2
+    lead_time: float = 14.0
+    commodity_exposure: float = 0.3
+\end{lstlisting}
+
+\textbf{Lines 22--34:} \texttt{NodeState} stores the \emph{ground truth} operational
+state of a node, which is only directly accessible by the simulation kernel.  No other
+agent can read this directly; they must infer it via \texttt{BeliefState}.
+
+\begin{itemize}[noitemsep]
+  \item \texttt{capacity}: $\kappa_i \in [0,1]$ --- the node's current throughput
+    capacity relative to nominal.
+  \item \texttt{disrupted}: $d_i(t) \in \{0,1\}$ --- binary disruption indicator.
+  \item \texttt{disruption\_severity}: severity scalar applied when disruption fires.
+  \item \texttt{financial\_distress}: $\phi_i$ --- Altman Z-score proxy; higher values
+    indicate greater insolvency risk.
+  \item \texttt{esg\_score}: $\rho^{\text{ESG}}_i$ --- governance pillar score used in
+    conceal detection probability.
+  \item \texttt{geo\_risk}: $\zeta_i$ --- geopolitical risk index for the node's
+    country of operation.
+  \item \texttt{lead\_time}: $\mu_i$ (days) --- average supply lead time; used in
+    disruption impact assessments.
+  \item \texttt{commodity\_exposure}: $\eta_i$ --- fraction of inputs subject to
+    commodity price volatility.
+\end{itemize}
+
+\subsubsection{BeliefState dataclass (lines 37--48)}
+
+\begin{lstlisting}
+@dataclass
+class BeliefState:
+    """Agent n's belief about node j: b^n(s_{v_j})"""
+    existence_prob: float = 0.5
+    disruption_prob: float = 0.1
+    capacity_estimate: float = 0.8
+    entropy: float = 1.0
+    last_updated: int = 0
+    times_observed: int = 0
+\end{lstlisting}
+
+\textbf{Lines 37--48:} \texttt{BeliefState} is the agent's probabilistic model of
+a node it cannot directly observe.  This is the Dec-POMDP belief object
+$b^n(s_{v_j})$.
+
+\begin{itemize}[noitemsep]
+  \item \texttt{existence\_prob}: $P(v_j \text{ exists in true network})$ --- lower
+    for Tier-3 nodes that have not been discovered.
+  \item \texttt{disruption\_prob}: $P(d_j = 1 \mid b^n)$ --- the agent's best
+    estimate of whether the node is currently disrupted.
+  \item \texttt{capacity\_estimate}: $\hat{\kappa}_j$ --- expected capacity.
+  \item \texttt{entropy}: $H[b^n(s_{v_j})]$ --- Shannon entropy of the belief
+    distribution; decreases as the agent accumulates evidence.  Drives the visibility
+    score $\Psi^n_{v_j}(t)$.
+  \item \texttt{last\_updated}: step index of last belief update; used in staleness
+    calculations.
+  \item \texttt{times\_observed}: cumulative observation count.
+\end{itemize}
+
+\subsubsection{SCAgent base class (lines 51--432)}
+
+\begin{lstlisting}
+class SCAgent(mesa.Agent):
+    TIER: int = -1  # override in subclasses
+
+    def __init__(self, unique_id, model, tier: int, label: str = ""):
+        super().__init__(model)          # Mesa 3: no unique_id arg
+        self.unique_id = unique_id       # manually set for backward compat
+        self.tier = tier
+        self.label = label or f"T{tier}-{unique_id}"
+\end{lstlisting}
+
+\textbf{Lines 51--68:} Base agent class inheriting from \texttt{mesa.Agent}.  The
+class attribute \texttt{TIER = -1} is overridden by each subclass.  After calling
+\texttt{super().\_\_init\_\_(model)}, \texttt{unique\_id} is manually stored to
+allow the model's \texttt{\_agent\_map} dictionary lookups to function correctly.
+
+\begin{lstlisting}
+        self.state = NodeState(
+            capacity=random.uniform(0.7, 1.0),
+            financial_distress=random.uniform(0.05, 0.35),
+            esg_score=random.uniform(0.5, 0.95),
+            geo_risk=random.uniform(0.1, 0.6),
+            lead_time=random.uniform(7, 45),
+            commodity_exposure=random.uniform(0.1, 0.7),
+        )
+\end{lstlisting}
+
+\textbf{Lines 71--78:} Initialises the agent's true operational state by sampling
+uniformly from realistic parameter ranges.  Subclasses override these ranges to
+create tier-specific risk profiles (OEMs have lower distress and geo-risk than T3).
+
+\begin{lstlisting}
+        self.beliefs: dict[int, BeliefState] = {}
+        self.action_history: list[dict] = []
+        self.total_cost_incurred: float = 0.0
+        self.cost_ledger: list[dict] = []
+        self.node_visibility: dict[int, float] = {}
+\end{lstlisting}
+
+\textbf{Lines 80--86:} Core agent data structures:
+\begin{itemize}[noitemsep]
+  \item \texttt{beliefs}: maps node IDs to \texttt{BeliefState} objects.
+  \item \texttt{action\_history}: append-only log of all executed actions.
+  \item \texttt{total\_cost\_incurred}: running total USD cost.
+  \item \texttt{cost\_ledger}: per-step cost breakdown for the visualiser.
+  \item \texttt{node\_visibility}: maps node IDs to $\Psi^n_{v_j}(t)$ scores.
+\end{itemize}
+
+\subsubsection{Visibility computation (lines 97--110)}
+
+\begin{lstlisting}
+def compute_node_visibility(self, node_id: int) -> float:
+    """Node-level visibility Psi^n_{v_j}(t) = 1 - H[b] / H_max"""
+    if node_id not in self.beliefs:
+        return 0.0
+    b = self.beliefs[node_id]
+    h_max = np.log2(4)  # 4 possible states
+    vis = max(0.0, 1.0 - (b.entropy / h_max))
+    return round(vis, 4)
+
+def collective_visibility(self) -> float:
+    """Aggregate Psi^n(t) = mean over all known nodes."""
+    if not self.node_visibility:
+        return 0.0
+    return round(np.mean(list(self.node_visibility.values())), 4)
+\end{lstlisting}
+
+\textbf{Lines 97--110:} The visibility score follows directly from information
+theory:
+
+\begin{mathbox}
+\[
+\Psi^n_{v_j}(t) = 1 - \frac{H[b^n(s_{v_j})]}{H_{\max}}
+\quad \text{where } H_{\max} = \log_2(4) = 2
+\]
+\[
+\Psi^n(t) = \frac{1}{|\mathcal{N}^n|} \sum_{j \in \mathcal{N}^n} \Psi^n_{v_j}(t)
+\]
+\end{mathbox}
+
+$H_{\max} = \log_2(4) = 2$ bits corresponds to maximum uncertainty over four node
+states: operational, stressed, disrupted, and recovered.  When entropy is zero
+(complete certainty), visibility is 1.0; at maximum entropy, visibility is 0.0.
+
+\subsubsection{Belief update (lines 113--130)}
+
+\begin{lstlisting}
+def _update_belief(self, node_id: int, signal_quality: float,
+                   disruption_signal: float, step: int):
+    ...
+    b.disruption_prob = np.clip(
+        b.disruption_prob * (1 - likelihood) + disruption_signal * likelihood,
+        0.01, 0.99
+    )
+    p = b.disruption_prob
+    b.entropy = max(0.01, -(p * np.log2(p + 1e-9)
+                             + (1 - p) * np.log2(1 - p + 1e-9)))
+\end{lstlisting}
+
+\textbf{Lines 113--130:} Bayesian belief update.  The disruption probability is
+updated as a linear interpolation between the prior and the observation signal,
+weighted by \texttt{signal\_quality} (LSEG coverage proxy).  The entropy is then
+recomputed as the binary Shannon entropy:
+
+\begin{mathbox}
+\[
+H[b] = -p \log_2 p - (1-p) \log_2 (1-p)
+\]
+\end{mathbox}
+
+The \texttt{1e-9} guard prevents \texttt{log(0)} errors.  The capacity estimate
+is degraded when a disruption signal arrives.  Finally, \texttt{node\_visibility}
+is updated via \texttt{compute\_node\_visibility}.
+
+\subsubsection{Action methods (lines 133--366)}
+
+Each action method follows a consistent pattern: (1) compute cost, (2) add to
+\texttt{total\_cost\_incurred}, (3) execute belief update, (4) return a result dict.
+
+\textbf{action\_elicit (lines 133--155):}  Issues a formal disclosure request to
+a target agent.  Relationship strength determines signal quality
+($0.4 + 0.5 \cdot \rho^{\text{rel}}$), and noise is inversely proportional to
+relationship strength.  New Tier-3 nodes discovered via the target's upstream
+links are added to the belief dictionary with weak priors
+($P_{\text{exist}} = 0.7$, $H = 0.9$).
+
+\textbf{action\_forecast (lines 157--175):}  Uses internal historical data to
+infer target state.  Accuracy follows
+$\hat{a} = 0.9 \cdot e^{-0.05\delta} / (1 + 0.1h)$, degrading with staleness
+$\delta$ and horizon $h$.
+
+\textbf{action\_observe (lines 177--196):}  Passive signal monitoring.
+Signal quality is $\text{LSEG\_coverage} \times 0.6$; the disruption signal
+combines financial distress (0.4 weight) and direct disruption indicator
+(0.6 weight) with Gaussian noise.
+
+\textbf{action\_disclose (lines 198--218):}  Transfers a belief from the acting
+agent to a recipient, discounted by inter-agent trust.  This is the cooperative
+mechanism that propagates Tier-3 visibility upstream.
+
+\textbf{action\_conceal (lines 220--309):}  Sends an inverted/downplayed
+disruption signal.  Computes detection probability using the collective visibility
+$\Psi^3(t)$ and fires the \texttt{Conceal\_Detection} cost if caught.
+
+\textbf{action\_defer (lines 311--323):}  Returns zero direct cost but computes
+and returns expected opportunity cost for logging.
+
+\textbf{action\_alternate\_source (lines 325--338):}  Adds a new alternative
+supplier to the belief network with moderate priors.
+
+\textbf{action\_alternate\_offering (lines 340--366):}  Updates a downstream
+customer's disruption belief by reducing their uncertainty about supply flexibility.
+
+\subsubsection{Step and policy (lines 368--432)}
+
+\begin{lstlisting}
+def step(self):
+    """Default random policy - override with MARL algorithm later."""
+    neighbours = self.model.get_neighbours(self.unique_id)
+    target = random.choice(neighbours)
+    action = self._choose_action(target)
+    result = self._execute_action(action, target)
+    self.action_history.append(...)
+    self.cost_ledger.append(...)
+\end{lstlisting}
+
+\textbf{Lines 368--392:} The \texttt{step()} method is the Mesa agent activation
+hook.  The current implementation uses a heuristic random policy:
+visibility $< 0.3$ selects from \{Elicit, Observe, Forecast\};
+$0.3 \le $ visibility $< 0.7$ selects from \{Observe, Forecast, Disclose\};
+visibility $\ge 0.7$ selects from \{Defer, Observe, AlternateSource\}.  This
+serves as the baseline policy against which a MARL policy will be evaluated.
+
+\subsubsection{Tier subclasses (lines 434--473)}
+
+\begin{lstlisting}
+class OEMAgent(SCAgent):
+    TIER = 0
+    def __init__(self, uid, model):
+        super().__init__(uid, model, tier=0, label=f"OEM-{uid}")
+        self.state.financial_distress = random.uniform(0.01, 0.1)
+        self.state.esg_score = random.uniform(0.75, 0.99)
+        self.state.geo_risk = random.uniform(0.05, 0.2)
+\end{lstlisting}
+
+\textbf{Lines 434--473:} Four concrete subclasses override base state parameters
+with tier-appropriate risk distributions.  OEMs have low financial distress and
+high ESG scores; Tier-3 agents have high distress, high geo-risk, and high
+commodity exposure, making them the primary source of disruption and concealment
+events in the simulation.
+
+% =====================================================================
+\section{\texttt{model.py} --- Supply Chain Simulation Model}
+% =====================================================================
+
+\subsection{Module Purpose}
+
+\texttt{model.py} is the Mesa simulation controller.  It builds the Supply Chain
+Directed Network (SCDN), initialises agent beliefs, manages disruption injection,
+implements the three-phase resilience tracker, and provides network query methods
+called by agents.
+
+\begin{bugbox}
+\textbf{Bug 4 --- \texttt{mesa.time.RandomActivation} removed in Mesa 3.}\\
+\textbf{Location:} \texttt{SupplyChainModel.\_\_init\_\_}, line 196.\\
+\textbf{Error:} \texttt{mesa.time.RandomActivation} was the Mesa~2 random-order
+scheduler.  Mesa~3 manages agent activation natively via \texttt{model.agents}.\\
+\textbf{Fix:} Removed the scheduler line entirely; introduced \texttt{self.\_steps: int = 0}
+as a manual step counter.
+\end{bugbox}
+
+\begin{bugbox}
+\textbf{Bug 5 --- \texttt{schedule.add/step/steps} removed in Mesa 3.}\\
+\textbf{Location:} Lines 227, 234, 241, 248, 441, 497, 498, 521, 532.\\
+\textbf{Error:} All scheduler method calls fail because \texttt{self.schedule}
+no longer exists.\\
+\textbf{Fix:} All \texttt{self.schedule.add(a)} calls removed (Mesa~3 auto-registers
+agents).  \texttt{self.schedule.step()} replaced with
+\texttt{self.agents.shuffle\_do("step")} (shuffled random activation).
+\texttt{self.schedule.steps} replaced with \texttt{self.\_steps}.
+\end{bugbox}
+
+\begin{bugbox}
+\textbf{Bug 6 --- \texttt{np.trapz} removed in NumPy 2.0.}\\
+\textbf{Location:} Lines 117 and 132 of \texttt{ResilienceTracker.compute\_resilience}.\\
+\textbf{Error:} \texttt{np.trapz} was deprecated and removed in NumPy~2.0.\\
+\textbf{Fix:} Both calls replaced with \texttt{np.trapezoid}, the new canonical name.
+\end{bugbox}
+
+\begin{bugbox}
+\textbf{Bug 7 --- \texttt{n\_detected} computed but never stored.}\\
+\textbf{Location:} \texttt{SupplyChainModel.step}, lines 546--551.\\
+\textbf{Error:} \texttt{n\_detected} is computed correctly (cross-referencing
+disrupted T3 nodes with OEM \texttt{detected\_disruptions} sets) but the value is
+never inserted into the \texttt{step\_data} dictionary, causing silent data loss.\\
+\textbf{Fix:} Added \texttt{"n\_detected": n\_detected} to the \texttt{step\_data}
+\texttt{.append()} call.
+\end{bugbox}
+
+\subsection{Line-by-Line Explanation}
+
+\subsubsection{Imports and module docstring (lines 1--22)}
+
+\begin{lstlisting}
+import mesa
+import numpy as np
+import random
+import networkx as nx
+import pandas as pd
+from typing import Optional
+from agents import OEMAgent, Tier1Agent, Tier2Agent, Tier3Agent
+\end{lstlisting}
+
+\textbf{Line 14:} \texttt{import networkx as nx} --- the SCDN is represented as a
+\texttt{nx.DiGraph} with edge attributes for BOM criticality, relationship strength,
+and contract value.
+
+\textbf{Line 15:} \texttt{import pandas as pd} --- simulation output is returned
+as a \texttt{DataFrame} for downstream analysis.
+
+\subsubsection{ResilienceTracker class (lines 25--148)}
+
+\begin{lstlisting}
+class ResilienceTracker:
+    """
+    Implements the three-phase quantitative resilience model.
+    Q(t) = sum(kappa_i(t) * w_i^BOM) / sum(w_i^BOM)
+    R = integral_{t0}^{t0+T} Q(t) dt / (Q(t0) * T)
+    """
+\end{lstlisting}
+
+\textbf{Lines 25--40:} The \texttt{ResilienceTracker} implements the three-phase
+quantitative resilience model from Ding et al. (IJPE 2026).  It maintains the
+performance history $Q(t)$ and detects phase transitions automatically.
+
+\begin{lstlisting}
+    def record(self, Q_t: float, step: int):
+        self.Q_history.append(Q_t)
+        self.t_values.append(step)
+        if self.phase == "pre_disruption":
+            self.Q0 = Q_t
+\end{lstlisting}
+
+\textbf{Lines 57--62:} Records performance at each step.  In the pre-disruption
+phase, $Q_0$ is continuously updated so that the last pre-disruption value is
+used as the baseline.
+
+\begin{lstlisting}
+    def on_disruption(self, step: int):
+        if self.t0 is None:
+            self.t0 = step
+            self.Q0 = self.Q_history[-1] if self.Q_history else 1.0
+            self.phase = "absorption"
+\end{lstlisting}
+
+\textbf{Lines 64--68:} Sets disruption onset $t_0$ and transitions to the
+absorption phase.  The guard \texttt{if self.t0 is None} ensures only the first
+disruption sets the baseline.
+
+\begin{lstlisting}
+    def update_phase(self, Q_t: float, step: int):
+        if self.phase == "absorption":
+            ...
+            if len(...) >= 3 and abs(Q_t - self.Q_min) < 0.05:
+                self.t1 = step; self.phase = "degradation"
+        elif self.phase == "degradation":
+            ...
+            if len(...) >= 2 and Q_t > (self.Q_min + 0.05):
+                self.t2 = step; self.phase = "recovery"
+\end{lstlisting}
+
+\textbf{Lines 70--89:} Phase transition logic.  The absorption phase ends and
+$t_1$ is set when performance stabilises within 5\% of the minimum (at least
+3 steps observed).  The degradation phase ends and $t_2$ is set when performance
+recovers more than 5\% above the minimum (at least 2 steps observed).  These
+thresholds are empirical and should be validated against the target case study.
+
+\begin{lstlisting}
+    def compute_resilience(self) -> dict:
+        ...
+        R_total = np.trapezoid(self.Q_history) / (Q0 * T)
+        R_absorption = Q_min / Q0
+        R_degradation = min(1.0, (t1_idx - t0_idx) / max(1, T - t0_idx))
+        R_recovery = np.trapezoid(rec_perf) / theoretical
+\end{lstlisting}
+
+\textbf{Lines 91--148:} Computes all four resilience metrics:
+
+\begin{mathbox}
+\[
+R_{\text{total}} = \frac{\int_{t_0}^{T} Q(t)\,dt}{Q_0 \cdot T}
+\qquad
+R_{\text{abs}} = \frac{Q_{\min}}{Q_0}
+\]
+\[
+R_{\text{deg}} = \frac{t_1 - t_0}{T - t_0}
+\qquad
+R_{\text{rec}} = \frac{\int_{t_2}^{T} Q(t)\,dt}{Q_0 \cdot (T - t_2)}
+\]
+\end{mathbox}
+
+$R_{\text{total}}$ is the normalised area under the performance curve --- the
+primary outcome variable for the causal model linking $\Psi^3(t)$ to $R$.
+All metrics are clipped to $[0, 1]$ before return.
+
+\subsubsection{SupplyChainModel class (lines 151--620)}
+
+\begin{lstlisting}
+class SupplyChainModel(mesa.Model):
+    def __init__(self, n_oems=2, n_tier1=4, n_tier2=8, n_tier3=16,
+                 disruption_step=10, disruption_targets=None, seed=42):
+        super().__init__()
+        random.seed(seed)
+        np.random.seed(seed)
+\end{lstlisting}
+
+\textbf{Lines 151--182:} Mesa~3 model constructor.  Seeds both \texttt{random}
+and \texttt{numpy.random} for reproducibility.  Default topology is a 2-4-8-16
+OEM/T1/T2/T3 network, reflecting a realistic tier-multiplier ratio.
+
+\begin{lstlisting}
+        self._steps: int = 0   # replaces schedule.steps (Mesa 3 fix)
+        self.graph = nx.DiGraph()
+        self._agent_map: dict[int, object] = {}
+        self.resilience = ResilienceTracker()
+        self.step_data: list[dict] = []
+        self.conceal_events: list[dict] = []
+\end{lstlisting}
+
+\textbf{Lines 194--207:} Core model state:
+\begin{itemize}[noitemsep]
+  \item \texttt{\_steps}: manual integer step counter (Mesa~3 does not expose
+    \texttt{schedule.steps}).
+  \item \texttt{graph}: the \texttt{nx.DiGraph} SCDN with edge-level BOM
+    criticality, relationship strength, and contract value attributes.
+  \item \texttt{\_agent\_map}: $\{uid \to \text{agent}\}$ lookup dictionary; needed
+    because Mesa~3's \texttt{model.agents} is an unordered set.
+  \item \texttt{resilience}: the three-phase tracker instance.
+  \item \texttt{step\_data}: append-only list of per-step observation dicts.
+  \item \texttt{conceal\_events}: log of all detected concealment events.
+\end{itemize}
+
+\subsubsection{\_build\_network (lines 255--310)}
+
+\begin{lstlisting}
+def _build_network(self):
+    """
+    Build directed supply chain network.
+    Edges: OEM <- T1 <- T2 <- T3  (supply direction)
+    Edge weight = BOM criticality w_ij = q_ij * (1 - sigma_ij)
+    """
+    # OEM <- Tier1: each OEM connects to 2-3 T1 suppliers
+    for oem_id in self.oem_ids:
+        n_connections = min(len(self.tier1_ids),
+                            random.randint(2, max(2, ...)))
+        t1_partners = random.sample(self.tier1_ids, n_connections)
+        for t1 in t1_partners:
+            w = round(random.uniform(0.4, 1.0), 3)
+            self.graph.add_edge(t1, oem_id, weight=w,
+                                bom_criticality=w,
+                                relationship_strength=w * 0.8,
+                                contract_value=round(random.uniform(5e5, 50e6), 0))
+\end{lstlisting}
+
+\textbf{Lines 255--310:} Constructs the three-tier supply graph.  Each edge carries:
+\begin{itemize}[noitemsep]
+  \item \texttt{weight}: same as \texttt{bom\_criticality} for NetworkX algorithms.
+  \item \texttt{bom\_criticality}: $w_{ij} \in [0.2, 1.0]$ decreasing with tier depth.
+  \item \texttt{relationship\_strength}: correlated with criticality ($0.4$--$0.8\times$).
+  \item \texttt{contract\_value}: sampled from tier-appropriate distributions.
+\end{itemize}
+
+\subsubsection{\_initialize\_beliefs (lines 312--358)}
+
+\begin{lstlisting}
+def _initialize_beliefs(self):
+    """
+    OEM knows T1 nodes. T1 knows T2. T2 partially knows T3.
+    T3 nodes are hidden from OEM initially -- Psi^3(0) ~= 0.
+    """
+    for oem_id in self.oem_ids:
+        oem = self._agent_map[oem_id]
+        for t1_id in self.get_upstream(oem_id):
+            oem.beliefs[t1_id] = BeliefState(
+                existence_prob=1.0, disruption_prob=0.05,
+                capacity_estimate=0.95, entropy=0.15)
+        for t3_id in self.tier3_ids:
+            oem.beliefs[t3_id] = BeliefState(
+                existence_prob=0.1, disruption_prob=0.2,
+                capacity_estimate=0.5, entropy=0.95)
+\end{lstlisting}
+
+\textbf{Lines 312--358:} Implements the visibility gradient assumption central to
+the RAVEN framework: OEMs have near-perfect belief about Tier-1 ($H \approx 0.15$,
+$\Psi \approx 0.93$) but near-zero visibility of Tier-3 ($H \approx 0.95$,
+$\Psi \approx 0.05$).  This initialises the $\Psi^3(0) \approx 0$ boundary
+condition for the visibility dynamics.
+
+\subsubsection{Network helper methods (lines 360--450)}
+
+Key helpers used by agents:
+
+\begin{lstlisting}
+def get_disruption_prob(self, uid: int) -> float:
+    return (0.4 * agent.state.financial_distress +
+            0.3 * agent.state.geo_risk +
+            0.2 * agent.state.commodity_exposure +
+            0.1 * (1 - agent.state.esg_score))
+\end{lstlisting}
+
+\begin{mathbox}
+\[
+\lambda_i(t) = 0.4\phi_i + 0.3\zeta_i + 0.2\eta_i + 0.1(1 - \rho^{\text{ESG}}_i)
+\]
+\end{mathbox}
+
+The weights reflect empirical importance ordering: financial distress is the
+strongest predictor, followed by geopolitical risk, commodity exposure, and
+poor governance.
+
+\subsubsection{compute\_Q and collective\_visibility\_t3 (lines 452--478)}
+
+\begin{lstlisting}
+def compute_Q(self) -> float:
+    """Q(t) = sum(kappa_i(t) * w^BOM_i) / sum(w^BOM_i)"""
+    ...
+    return weighted_capacity / max(total_weight, 1e-6)
+
+def collective_visibility_t3(self) -> float:
+    """Psi^3_collective = mean over OEMs' mean T3 visibility."""
+    ...
+\end{lstlisting}
+
+\begin{mathbox}
+\[
+Q(t) = \frac{\sum_{i \in V} \kappa_i(t) \cdot w^{\text{BOM}}_i}{\sum_{i \in V} w^{\text{BOM}}_i}
+\]
+\[
+\Psi^3(t) = \frac{1}{|\text{OEMs}|} \sum_{n \in \text{OEMs}}
+\frac{1}{|\text{T3}|} \sum_{j \in \text{T3}} \Psi^n_{v_j}(t)
+\]
+\end{mathbox}
+
+$Q(t)$ is the BOM-weighted average capacity across all nodes; disrupted nodes
+contribute zero capacity.  $\Psi^3(t)$ is the collective visibility metric
+over the hidden tier, averaged over OEM agents.
+
+\subsubsection{step and run (lines 515--620)}
+
+\begin{lstlisting}
+def step(self):
+    step = self._steps
+    if step == self.disruption_step:
+        self._inject_disruption()
+    if self.disruption_active:
+        self._update_recoveries()
+    self.agents.shuffle_do("step")   # Mesa 3 random activation
+    self._steps += 1
+    Q_t = self.compute_Q()
+    psi3 = self.collective_visibility_t3()
+    ...
+    self.step_data.append({
+        "step": step, "Q_t": Q_t, "Psi3": psi3,
+        "n_disrupted": n_disrupted, "n_detected": n_detected, ...
+    })
+\end{lstlisting}
+
+\textbf{Lines 515--560:} The simulation step sequence is:
+\begin{enumerate}[noitemsep]
+  \item Inject disruption if scheduled.
+  \item Apply stochastic recovery (8\% per-step chance per disrupted T3 node).
+  \item Activate all agents in random order via \texttt{shuffle\_do("step")}.
+  \item Increment \texttt{\_steps}.
+  \item Compute and record $Q(t)$ and $\Psi^3(t)$.
+  \item Update the resilience phase tracker.
+  \item Append all metrics to \texttt{step\_data}.
+\end{enumerate}
+
+% =====================================================================
+\section{\texttt{visualize.py} --- Visualization Suite}
+% =====================================================================
+
+\subsection{Module Purpose}
+
+\texttt{visualize.py} provides six publication-ready visualisation functions for
+the RAVEN simulation outputs.  Five use Seaborn/Matplotlib; one uses Plotly for
+interactive network inspection.
+
+\subsection{Colour Palettes and Theme (lines 44--73)}
+
+\begin{lstlisting}
+TIER_COLOURS = {
+    0: "#C0392B",   # OEM --- deep red
+    1: "#2471A3",   # Tier-1 --- steel blue
+    2: "#117A65",   # Tier-2 --- teal
+    3: "#7D3C98",   # Tier-3 --- purple
+}
+ACTION_COLOURS = {
+    "Elicit": "#2471A3", "Forecast": "#117A65",
+    "Conceal": "#C0392B", "Defer": "#85929E", ...
+}
+PHASE_COLOURS = {
+    "pre_disruption": "#AED6F1",
+    "absorption": "#F1948A",
+    "degradation": "#E59866",
+    "recovery": "#A9DFBF",
+}
+sns.set_theme(style="whitegrid", font_scale=1.0)
+\end{lstlisting}
+
+\textbf{Lines 44--73:} Three colour dictionaries provide semantic consistency
+across all plots: tiers always use the same colours, phases use warm/cool tones
+(red for absorption, orange for degradation, green for recovery), and actions use
+a consistent palette.  \texttt{sns.set\_theme} applies the Seaborn \texttt{whitegrid}
+theme globally.
+
+\subsection{supply\_chain\_network (lines 75--157)}
+
+\begin{lstlisting}
+def supply_chain_network(model, title="RAVEN - Supply Chain Network"):
+    """
+    Interactive Plotly network visualisation.
+    Node colour = tier. Node size = BOM criticality.
+    Edge width = relationship strength. Red cross = disrupted.
+    """
+    G = model.graph
+    pos = _hierarchical_layout(G, model)
+    # Edge traces
+    for u, v, data in G.edges(data=True):
+        w = data.get("weight", 0.5)
+        edge_traces.append(go.Scatter(
+            x=[x0, x1, None], y=[y0, y1, None],
+            line=dict(width=max(0.5, w * 3),
+                      color=f"rgba(150,150,150,{0.3 + w * 0.5})"),
+            ...
+        ))
+\end{lstlisting}
+
+\textbf{Lines 75--157:} Creates an interactive Plotly scatter plot on a hierarchical
+layout.  Edge width ($\texttt{w} \times 3$) encodes relationship strength, and edge
+opacity ($0.3 + 0.5w$) encodes the same.  Disrupted nodes are rendered in red with
+an \texttt{x} marker symbol.  The layout places OEMs at the top ($y = 0.85$)
+descending to Tier-3 ($y = 0.0$), reflecting the conventional supply chain diagram
+orientation.
+
+\subsection{resilience\_curve (lines 166--238)}
+
+\begin{lstlisting}
+def resilience_curve(step_df, resilience_metrics, figsize=(12, 5)):
+    """
+    Q(t) with three-phase shading + resilience metric bar chart.
+    """
+    # Phase shading via axvspan
+    ax.axvspan(t0, t1_end, alpha=0.25,
+               color=PHASE_COLOURS["absorption"], ...)
+    # Q(t) line
+    ax.plot(steps, Q, color="#1A252F", linewidth=2.2)
+    # Right panel: horizontal bar chart of R_total, R_abs, R_deg, R_rec
+    ax2.barh(metrics.keys(), metrics.values(), color=bar_colours)
+\end{lstlisting}
+
+\textbf{Lines 166--238:} A two-panel figure.  The left panel plots $Q(t)$ with
+phase-coloured background shading and annotations for $Q_0$, $Q_{\min}$, and the
+disruption onset.  The right panel shows a four-bar horizontal chart of the
+resilience decomposition, with colour-coded bars matching phase colours.
+
+\subsection{visibility\_heatmap (lines 241--284)}
+
+\begin{lstlisting}
+def visibility_heatmap(model, figsize=(12, 4)):
+    """
+    Heatmap: OEM agents (rows) x Tier-3 nodes (cols)
+    Cell value = Psi^n_{v_j}(t)
+    """
+    sns.heatmap(df_vis, cmap="YlOrRd", vmin=0, vmax=1,
+                annot=True, fmt=".2f", ...)
+    # Red rectangle border around disrupted columns
+    for j, t3_id in enumerate(model.tier3_ids):
+        if agent.state.disrupted:
+            ax.add_patch(plt.Rectangle((j, 0), 1, n_oems,
+                fill=False, edgecolor="#C0392B", linewidth=2.5))
+\end{lstlisting}
+
+\textbf{Lines 241--284:} A Seaborn heatmap where each cell shows $\Psi^n_{v_j}(t)$
+for OEM agent $n$ and Tier-3 node $j$.  The \texttt{YlOrRd} colormap maps zero
+visibility (yellow) to full visibility (red).  Disrupted T3 columns receive a red
+rectangular border for immediate visual identification.
+
+\subsection{cost\_breakdown (lines 287--352)}
+
+\begin{lstlisting}
+def cost_breakdown(model, figsize=(13, 5)):
+    """
+    Left: stacked bar chart of total costs by action and tier.
+    Right: pie chart of cost distribution by action type.
+    """
+    for uid, agent in model._agent_map.items():
+        for entry in agent.cost_ledger:
+            cost_data[action][tier_label] += cost
+    pivot = df.pivot_table(index="Action", columns="Tier",
+                           values="Cost_USD", aggfunc="sum")
+    pivot.plot(kind="bar", stacked=True, ...)
+    ax2.pie(action_totals.values, labels=..., autopct="%1.1f%%")
+\end{lstlisting}
+
+\textbf{Lines 287--352:} Iterates over all agents' \texttt{cost\_ledger} to
+build a cost-by-action-by-tier pivot table.  The left subplot uses a stacked
+bar chart grouped by action; the right subplot uses a pie chart showing the
+proportion of total spend by action type.  Both handle the empty-data case
+(no simulation steps run yet).
+
+\subsection{action\_distribution (lines 355--408)}
+
+\begin{lstlisting}
+def action_distribution(model, figsize=(12, 4)):
+    """
+    Left: grouped bar chart of action frequencies by tier.
+    Right: Psi^3(t) evolution line chart.
+    """
+    ct = df.groupby(["Tier", "Action"]).size().reset_index(name="Count")
+    pivot_ct.plot(kind="bar", ...)
+    ax2.plot(step_df["step"], step_df["Psi3"], ...)
+    ax2.fill_between(step_df["step"], 0, step_df["Psi3"], alpha=0.15)
+\end{lstlisting}
+
+\textbf{Lines 355--408:} The left panel shows how action frequency varies by tier
+--- OEMs are expected to Elicit/Observe frequently; T3 agents are expected to
+Conceal/Disclose.  The right panel plots $\Psi^3(t)$ over time with a fill, giving
+an intuitive view of how collective visibility evolves after disruption.
+
+\subsection{full\_dashboard (lines 411--527)}
+
+\begin{lstlisting}
+def full_dashboard(model, step_df, resilience_metrics,
+                   figsize=(18, 14)):
+    """
+    6-panel dashboard: Q(t), resilience bars, Psi^3(t),
+    cost accumulation, agent scatter, conceal events.
+    """
+    gs = fig.add_gridspec(3, 3, hspace=0.45, wspace=0.35)
+    # Panel 1: Q(t) - rows 0, cols 0-1
+    ax1 = fig.add_subplot(gs[0, :2])
+    # Panel 2: resilience bars - row 0, col 2
+    ax2 = fig.add_subplot(gs[0, 2])
+    # Panel 3: Psi^3(t) - row 1, cols 0-1
+    ax3 = fig.add_subplot(gs[1, :2])
+    # Panel 4: cumulative cost - row 1, col 2
+    ax4 = fig.add_subplot(gs[1, 2])
+    # Panel 5: agent scatter (visibility vs cost) - row 2, cols 0-1
+    ax5 = fig.add_subplot(gs[2, :2])
+    # Panel 6: conceal events - row 2, col 2
+    ax6 = fig.add_subplot(gs[2, 2])
+\end{lstlisting}
+
+\textbf{Lines 411--527:} A $3 \times 3$ \texttt{GridSpec} layout with six panels:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Position} & \textbf{Panel} & \textbf{Content}\\
+\midrule
+Row 0, Cols 0--1 & Panel 1 & $Q(t)$ three-phase resilience curve\\
+Row 0, Col 2     & Panel 2 & Resilience metric bar chart ($R_\cdot$)\\
+Row 1, Cols 0--1 & Panel 3 & $\Psi^3(t)$ collective visibility with fill\\
+Row 1, Col 2     & Panel 4 & Cumulative cost accumulation (\$K)\\
+Row 2, Cols 0--1 & Panel 5 & Agent scatter: visibility vs cost, size $\propto$ distress\\
+Row 2, Col 2     & Panel 6 & Conceal detection events bar/line chart\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Panel 5 is the most analytically rich panel: each agent is plotted at its
+\texttt{collective\_visibility()} vs \texttt{total\_cost\_incurred}, with marker
+size proportional to \texttt{financial\_distress}.  This directly visualises the
+information-cost efficiency frontier for the visibility framework.
+
+% =====================================================================
+\section{Bug Summary Table}
+% =====================================================================
+
+\begin{longtable}{p{1.5cm}p{2cm}p{3cm}p{5.5cm}}
+\toprule
+\textbf{ID} & \textbf{File} & \textbf{Location} & \textbf{Description and Fix}\\
+\midrule
+\endhead
+B1 & agents.py & SCAgent.\_\_init\_\_ L66 &
+  Mesa~3 removed \texttt{unique\_id} from \texttt{Agent.\_\_init\_\_}.
+  Fixed: call \texttt{super().\_\_init\_\_(model)} only; set \texttt{self.unique\_id} manually.\\
+\midrule
+B2 & agents.py & Multiple action methods &
+  \texttt{self.model.schedule.steps} no longer exists in Mesa~3.
+  Fixed: replaced with \texttt{self.model.\_steps}.\\
+\midrule
+B3 & agents.py & action\_conceal L302--306 &
+  Double-cost: base concealment cost added to \texttt{total\_cost\_incurred} before
+  and again after adding the detection penalty to \texttt{cost}.
+  Fixed: use a separate \texttt{detection\_penalty} variable.\\
+\midrule
+B4 & model.py & \_\_init\_\_ L196 &
+  \texttt{mesa.time.RandomActivation} removed in Mesa~3.
+  Fixed: removed scheduler; introduced \texttt{self.\_steps = 0}.\\
+\midrule
+B5 & model.py & Multiple lines &
+  \texttt{schedule.add/step/steps} removed in Mesa~3.
+  Fixed: \texttt{schedule.step()} $\to$ \texttt{agents.shuffle\_do("step")};
+  all \texttt{schedule.steps} $\to$ \texttt{self.\_steps}.\\
+\midrule
+B6 & model.py & ResilienceTracker L117, 132 &
+  \texttt{np.trapz} removed in NumPy~2.0.
+  Fixed: replaced with \texttt{np.trapezoid}.\\
+\midrule
+B7 & model.py & step() L546--551 &
+  \texttt{n\_detected} computed but never inserted into \texttt{step\_data} dict.
+  Fixed: added \texttt{"n\_detected": n\_detected} to the append call.\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Key Mathematical Summary}
+% =====================================================================
+
+\begin{mathbox}
+\textbf{Visibility score:}
+\[
+\Psi^n_{v_j}(t) = 1 - \frac{H[b^n(s_{v_j})]}{\log_2 4}
+\qquad
+\Psi^3(t) = \frac{1}{|\mathcal{O}||\mathcal{T}_3|}
+\sum_{n \in \mathcal{O}} \sum_{j \in \mathcal{T}_3} \Psi^n_{v_j}(t)
+\]
+
+\textbf{Network performance:}
+\[
+Q(t) = \frac{\sum_{i \in V} \kappa_i(t) \cdot w^{\text{BOM}}_i}
+            {\sum_{i \in V} w^{\text{BOM}}_i}
+\]
+
+\textbf{Three-phase resilience:}
+\[
+R_{\text{total}} = \frac{\int_{0}^{T} Q(t)\,dt}{Q_0 \cdot T}
+\quad
+R_{\text{abs}} = \frac{Q_{\min}}{Q_0}
+\quad
+R_{\text{deg}} = \frac{t_1 - t_0}{T - t_0}
+\quad
+R_{\text{rec}} = \frac{\int_{t_2}^{T} Q(t)\,dt}{Q_0(T - t_2)}
+\]
+
+\textbf{Node disruption probability:}
+\[
+\lambda_i(t) = 0.4\phi_i + 0.3\zeta_i + 0.2\eta_i + 0.1(1 - \rho^{\text{ESG}}_i)
+\]
+
+\textbf{Concealment detection probability:}
+\[
+P(\text{detect}) = 1 - \exp\!\bigl(-0.4 \cdot \Psi^3(t) \cdot (1 - \rho^{\text{ESG}}_i)\bigr)
+\]
+\end{mathbox}
+
+\end{document}
